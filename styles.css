@@ -1,11 +1,19 @@
 /* Figma: WVPnwk9WcQrKTAmWtbYAm9, frame 43:333 "Desktop - 1" (1440 wide). */
 
 :root {
-  --ink: #000;
-  --muted: #848484;
-  --paper: #fff;
-  --surface: rgba(248, 248, 248, 0.82); /* = rgba(220,220,220,.2) on white, opaque enough over images when the header sticks */
-  --tile-empty: #f3f3f3;
+  /* Dark (inverted) theme: black page, light text, deep tinted cards. */
+  color-scheme: dark;
+  --ink: #fff;
+  --muted: #8a8a8a;
+  --paper: #000;
+  --surface: rgba(30, 30, 30, 0.82); /* opaque enough over images when the header sticks */
+  --tile-empty: #141414;
+  --field: #1e1e1e;
+  --tint-green: #142812;
+  --tint-blue: #0f2430;
+  --tint-rose: #2c1616;
+  --tint-indigo: #151d33;
+  --tint-grey: #161616;
   --radius: 20px;
   --content: 1140px;
   --gutter: 24px;
@@ -53,7 +61,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   backdrop-filter: blur(18px);
 }
 
-/* Logo: "YAKUB." SemiBold + "DESIGN" Light, 24px. Clickable, never underlined. */
+/* Logo: "MANIFIK" SemiBold + "®", 24px. Clickable, never underlined. */
 .logo {
   font-size: 24px;
   line-height: 1.06;
@@ -61,6 +69,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   white-space: nowrap;
 }
 .logo b { font-weight: 600; }
+.logo sup { font-size: .5em; font-weight: 400; vertical-align: .9em; margin-left: 1px; }
 
 /* Header: main bar spans grid columns 1–2, meta bar sits over column 3. y 30, 40px above the grid. */
 .site-header {
@@ -181,12 +190,12 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .card p { margin: 0; }
 .card p + p { margin-top: 16px; }
-.card-green { background: #e9ffe0; }
-.card-blue { background: #e7f8ff; }
-.card-rose { background: #ffeaea; }
-.card-grey { background: #f7f7f7; }
+.card-green { background: var(--tint-green); }
+.card-blue { background: var(--tint-blue); }
+.card-rose { background: var(--tint-rose); }
+.card-grey { background: var(--tint-grey); }
 /* Row 1: portrait (371 × 259) + About me (755 × 259). Row 2: three 371 × 605 discipline cards. */
-.card-photo { margin: 0; padding: 0; overflow: hidden; min-height: 259px; background: #f7f7f7; }
+.card-photo { margin: 0; padding: 0; overflow: hidden; min-height: 259px; background: var(--tint-grey); }
 .card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card-about { grid-column: 2 / 4; min-height: 259px; }
 .card-about p { max-width: 654px; }
@@ -201,7 +210,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   gap: 24px;
   min-height: 437px;
   padding: 25px 35px 35px;
-  background: #eaf1ff;
+  background: var(--tint-indigo);
 }
 .card-contact h2 {
   white-space: pre-line;
@@ -215,12 +224,12 @@ ul { list-style: none; margin: 0; padding: 0; }
   padding: 0 21px;
   border: 1px solid transparent;
   border-radius: 14px;
-  background: #fff;
+  background: var(--field);
   font: 500 16px/1.12 var(--font);
   color: var(--ink);
 }
-.contact-form input::placeholder { color: #a7a7a7; opacity: 1; }
-.contact-form input:focus { outline: none; border-color: #000; }
+.contact-form input::placeholder { color: #7a7a7a; opacity: 1; }
+.contact-form input:focus { outline: none; border-color: var(--ink); }
 .contact-form input:not([type="checkbox"]):not(:placeholder-shown):invalid { border-color: #d64545; }
 
 .consent {
@@ -237,7 +246,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   flex: 0 0 25px;
   height: 25px;
   border-radius: 8px;
-  background: #fff;
+  background: var(--field);
   display: grid;
   place-items: center;
 }
@@ -245,24 +254,24 @@ ul { list-style: none; margin: 0; padding: 0; }
   content: "";
   width: 11px;
   height: 6px;
-  border: solid #000;
+  border: solid var(--ink);
   border-width: 0 0 2px 2px;
   transform: translateY(-2px) rotate(-45deg);
 }
-.consent input:focus-visible + .consent-box { outline: 2px solid #000; outline-offset: 2px; }
+.consent input:focus-visible + .consent-box { outline: 2px solid var(--ink); outline-offset: 2px; }
 .form-status { margin: 0; min-height: 16px; font-size: 13px; line-height: 1.2; }
 .submit {
   margin-top: auto;
   height: 60px;
   border: 0;
   border-radius: 14px;
-  background: #000;
-  color: #fff;
+  background: #fff;
+  color: #000;
   font: 600 20px/1.06 var(--font);
   cursor: pointer;
   transition: background 200ms ease;
 }
-.submit:hover { background: #2a2a2a; }
+.submit:hover { background: #dcdcdc; }
 
 /* Social buttons: four 275 × 55 pills, 13px apart. */
 .socials {
@@ -281,11 +290,11 @@ ul { list-style: none; margin: 0; padding: 0; }
   line-height: 1.06;
 }
 .social[href] { cursor: pointer; transition: filter 200ms ease; }
-.social[href]:hover { filter: brightness(.96); }
-.social-green { background: #e9ffe0; }
-.social-blue { background: #e7f8ff; }
-.social-indigo { background: #eaf1ff; }
-.social-rose { background: #ffeaea; }
+.social[href]:hover { filter: brightness(1.35); }
+.social-green { background: var(--tint-green); }
+.social-blue { background: var(--tint-blue); }
+.social-indigo { background: var(--tint-indigo); }
+.social-rose { background: var(--tint-rose); }
 
 @media (max-width: 900px) {
   .site-header { grid-template-columns: 1fr; row-gap: var(--row-gap); }
@@ -321,7 +330,7 @@ ul { list-style: none; margin: 0; padding: 0; }
     display: flex;
     align-items: center;
     min-height: 52px;
-    background: rgba(248, 248, 248, 0.94);
+    background: rgba(30, 30, 30, 0.94);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -349,7 +358,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   grid-template-columns: 349px minmax(0, 1fr);
   gap: 24px;
   padding: 35px;
-  background: #eaf1ff;
+  background: var(--tint-indigo);
   font-size: 15px;
   line-height: 1.2;
 }
@@ -366,7 +375,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   margin: 0;
   overflow: hidden;
   border-radius: var(--radius);
-  background: #f7f7f7;
+  background: var(--tint-grey);
   aspect-ratio: var(--ratio, 1140 / 806);
 }
 .case-shot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -378,6 +387,9 @@ ul { list-style: none; margin: 0; padding: 0; }
   justify-items: center;
   aspect-ratio: auto;
   padding: 40px 24px 28px;
+  /* Packshots on white: keep a light card so the photos stay as they are. */
+  background: #f7f7f7;
+  color: #000;
 }
 .case-pair figure { margin: 0; text-align: center; }
 .case-pair img { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; mix-blend-mode: multiply; }
@@ -396,7 +408,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   font-weight: 600;
   transition: background 200ms ease;
 }
-.all-projects:hover { background: #ececec; }
+.all-projects:hover { background: #2a2a2a; }
 .tile-link { display: block; border-radius: var(--radius); }
 
 @media (max-width: 900px) {
@@ -422,7 +434,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .case-future-text {
   padding: 25px 35px 35px;
   border-radius: var(--radius);
-  background: #f7f7f7;
+  background: var(--tint-grey);
   font-size: 15px;
   line-height: 1.2;
 }
@@ -434,7 +446,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .case-future-photo { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius); min-height: 340px; }
 .case-future-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .case-award { margin: 24px 0 0; }
-.case-award img { display: block; width: 100%; height: auto; }
+.case-award img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 @media (max-width: 900px) {
   .case-future { grid-template-columns: 1fr; min-height: 0; }
   .case-future-photo { aspect-ratio: 755 / 605; min-height: 0; }
@@ -453,8 +465,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(248, 248, 248, 0.92);
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.12);
+  background: rgba(30, 30, 30, 0.92);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   color: var(--ink);
@@ -480,7 +492,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 /* ---------- Project page: Lama (from Lama.pdf) ---------- */
-.case-intro-green { background: #e8ffd1; }
+.case-intro-green { background: var(--tint-green); }
 .lama-notes { display: grid; gap: var(--col-gap); }
 .lama-notes-a { grid-template-columns: minmax(0, 490fr) minmax(0, 637fr); }
 .lama-notes-b { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -492,8 +504,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .lama-notes .card ul { display: grid; gap: 8px; margin-top: 12px; }
 .lama-notes .card li { position: relative; padding-left: 12px; }
 .lama-notes .card li::before { content: "–"; position: absolute; left: 0; }
-.card-lama-grey { background: #f7f7f7; }
-.card-lama-green { background: #e9ffe0; }
+.card-lama-grey { background: var(--tint-grey); }
+.card-lama-green { background: var(--tint-green); }
 .lama-spacer { display: none; }
 .lama-notes-b .lama-spacer { display: block; height: 32px; margin: 0; }
 .case-logos { margin: 0; overflow: hidden; border-radius: var(--radius); background: #e9ffe0; aspect-ratio: 1140 / 384; }

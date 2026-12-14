@@ -1,4 +1,4 @@
-# Yakub.Dsgns
+# Manifik®
 
 Portfolio site of Yokubbek (Jacob) Khalimbekov, graphic designer from Tashkent: branding, packaging and arts.
 
