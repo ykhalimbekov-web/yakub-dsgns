@@ -74,7 +74,7 @@ const strings = {
     'form.consent': 'I agree to the processing of my personal data. It will be used only to reply to this request and will not be shared with third parties.',
     'form.submit': 'Submit',
     'form.invalid': 'Please fill in all fields, check the email and accept the consent.',
-    'form.ready': 'Your email app is opening with the request ready to send to helloyakub@gmail.com.',
+    'form.ready': 'Your email app is opening with the request ready to send to hellomanifik@gmail.com.',
     'form.subject': 'Project request from the website',
   },
   ru: {
@@ -151,7 +151,7 @@ const strings = {
     'form.consent': 'Я соглашаюсь на обработку персональных данных. Они будут использованы только для ответа на эту заявку и не передаются третьим лицам.',
     'form.submit': 'Отправить',
     'form.invalid': 'Заполните все поля, проверьте email и подтвердите согласие.',
-    'form.ready': 'Открывается почтовое приложение с готовым письмом на helloyakub@gmail.com.',
+    'form.ready': 'Открывается почтовое приложение с готовым письмом на hellomanifik@gmail.com.',
     'form.subject': 'Заявка с сайта',
   },
 };
@@ -177,7 +177,7 @@ try { saved = localStorage.getItem('lang'); } catch {}
 if (saved && saved !== 'en') setLanguage(saved);
 
 // Contact form: there is no server, so a valid request opens the visitor's
-// email app with a ready letter to helloyakub@gmail.com.
+// email app with a ready letter to hellomanifik@gmail.com.
 const form = document.getElementById('contact-form');
 if (form) {
   const status = document.getElementById('form-status');
@@ -195,7 +195,7 @@ if (form) {
       `Phone: ${field('cf-phone')}`,
     ].join('\n');
     status.textContent = t('form.ready');
-    window.location.href = `mailto:helloyakub@gmail.com?subject=${encodeURIComponent(t('form.subject'))}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:hellomanifik@gmail.com?subject=${encodeURIComponent(t('form.subject'))}&body=${encodeURIComponent(body)}`;
   });
 }
 

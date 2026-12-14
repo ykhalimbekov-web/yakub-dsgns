@@ -394,7 +394,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   body.menu-open::after { opacity: 1; pointer-events: auto; }
   .site-header.is-open .menu-copy { display: block; grid-area: copy; margin-top: 212px; font-size: 12px; line-height: 1.06; }
   .work-grid { grid-template-columns: 1fr; margin-top: 24px; }
-  .site-footer { margin-top: 48px; padding-bottom: 16px; }
+  .site-footer { margin-top: 24px; padding-bottom: 16px; }
   .bar-footer { flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px var(--bar-pad); }
   .about-grid { margin-top: 24px; }
   .card { padding: 22px 20px 24px; }
