@@ -508,3 +508,50 @@ ul { list-style: none; margin: 0; padding: 0; }
   .lama-notes .card { padding: 22px 20px 24px; }
   .lama-pair { grid-template-columns: 1fr; }
 }
+
+/* ---------- Liquid background: soft pastel blobs that drift and slowly change colour ---------- */
+/* Two fixed layers behind the page. Only transform and opacity animate, so it stays cheap on phones. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -25vmax;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(70px);
+  will-change: transform, opacity;
+}
+body::before {
+  background:
+    radial-gradient(40vmax 34vmax at 22% 28%, #cdf3bd 0%, transparent 70%),
+    radial-gradient(38vmax 32vmax at 78% 30%, #c6e8ff 0%, transparent 70%),
+    radial-gradient(44vmax 36vmax at 50% 80%, #ffd6df 0%, transparent 70%);
+  opacity: .9;
+  animation: liquid-a 38s ease-in-out infinite alternate, liquid-fade 26s ease-in-out infinite alternate;
+}
+body::after {
+  background:
+    radial-gradient(42vmax 34vmax at 70% 72%, #d6dcff 0%, transparent 70%),
+    radial-gradient(36vmax 30vmax at 28% 70%, #ffeac2 0%, transparent 70%),
+    radial-gradient(40vmax 32vmax at 60% 22%, #ead6ff 0%, transparent 70%);
+  opacity: 0;
+  animation: liquid-b 44s ease-in-out infinite alternate, liquid-fade 26s ease-in-out infinite alternate-reverse;
+}
+@keyframes liquid-a {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate3d(6vw, -4vh, 0) rotate(25deg) scale(1.08); }
+  100% { transform: translate3d(-5vw, 5vh, 0) rotate(-15deg) scale(.96); }
+}
+@keyframes liquid-b {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.05); }
+  50%  { transform: translate3d(-7vw, 5vh, 0) rotate(-30deg) scale(.95); }
+  100% { transform: translate3d(5vw, -6vh, 0) rotate(20deg) scale(1.1); }
+}
+@keyframes liquid-fade {
+  0%   { opacity: .9; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+  body::after { opacity: 0; }
+}
