@@ -304,5 +304,6 @@ if (header && menuToggle) {
   };
   menuToggle.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-  document.addEventListener('click', (e) => { if (!header.contains(e.target)) setMenu(false); });
+  // Open, the header covers the screen: a tap on its empty part (outside the plates) closes the menu.
+  document.addEventListener('click', (e) => { if (!header.contains(e.target) || e.target === header) setMenu(false); });
 }
