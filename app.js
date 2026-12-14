@@ -300,6 +300,7 @@ const menuToggle = document.querySelector('.menu-toggle');
 if (header && menuToggle) {
   const setMenu = (open) => {
     header.classList.toggle('is-open', open);
+    document.body.classList.toggle('menu-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
   };
   menuToggle.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));

@@ -339,7 +339,7 @@ ul { list-style: none; margin: 0; padding: 0; }
     grid-template-rows: 54px;
     grid-template-areas: "logo toggle";
     gap: 0 16px;
-    padding: 0 25px;
+    padding: 0 22px;
     font-size: 22px;
     line-height: 1.12;
   }
@@ -357,7 +357,8 @@ ul { list-style: none; margin: 0; padding: 0; }
     backdrop-filter: blur(18px);
   }
   .site-header::before { top: 0; height: 54px; }
-  .site-header::after { bottom: 0; height: 425px; display: none; }
+  /* Bottom panel runs edge to edge and sits on the bottom of the screen, rounded on top only. */
+  .site-header::after { bottom: 0; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); height: 437px; border-radius: 16px 16px 0 0; display: none; }
   .site-header .bar,
   .site-header .menu-extra { display: contents; }
   .site-header .logo { grid-area: logo; align-self: center; font-size: 28px; line-height: 54px; }
@@ -368,17 +369,30 @@ ul { list-style: none; margin: 0; padding: 0; }
   .site-header .menu-mail,
   .site-header .menu-copy { display: none; }
   .site-header.is-open {
-    bottom: 12px;
-    z-index: 30; /* above the music button */
+    bottom: 0;
+    z-index: 30; /* above the music button and the dimmer */
     grid-template-rows: 54px minmax(0, 1fr) repeat(5, auto);
     grid-template-areas: "logo toggle" ". ." "disc disc" "lang lang" "about about" "mail mail" "copy copy";
-    padding-bottom: 20px;
+    padding-bottom: 32px;
   }
   .site-header.is-open::after { display: block; background: rgba(248, 248, 248, 0.98); }
   .site-header.is-open .disciplines { display: block; grid-area: disc; margin: 0; font-size: 12px; line-height: 1.12; white-space: normal; }
   .site-header.is-open .lang { display: flex; grid-area: lang; gap: 35px; margin-top: 33px; }
   .site-header.is-open .plain { display: block; grid-area: about; margin-top: 20px; }
   .site-header.is-open .menu-mail { display: block; grid-area: mail; margin-top: 20px; line-height: 1.06; }
+  /* Page dims behind the open menu. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    background: rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms ease;
+  }
+  body.menu-open { overflow: hidden; }
+  body.menu-open::after { opacity: 1; pointer-events: auto; }
   .site-header.is-open .menu-copy { display: block; grid-area: copy; margin-top: 212px; font-size: 12px; line-height: 1.06; }
   .work-grid { grid-template-columns: 1fr; margin-top: 24px; }
   .site-footer { margin-top: 48px; padding-bottom: 16px; }
