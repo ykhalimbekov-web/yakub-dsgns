@@ -7,7 +7,7 @@ const strings = {
     aboutContacts: 'About / Contacts',
     projects: 'Projects',
     work: 'Selected work',
-    copyright: 'MANIFIK® © 2026. All rights reserved.',
+    copyright: 'Manifik® © 2026. All rights reserved.',
 
     dIz: 'Private-label packaging for the Korzinka supermarket chain',
     dChef: 'Packaging for a line of ready-to-eat salads',
@@ -84,7 +84,7 @@ const strings = {
     aboutContacts: 'Обо мне / Контакты',
     projects: 'Проекты',
     work: 'Избранные работы',
-    copyright: 'MANIFIK® © 2026. Все права защищены.',
+    copyright: 'Manifik® © 2026. Все права защищены.',
 
     dIz: 'Упаковка собственной марки сети супермаркетов Korzinka',
     dChef: 'Упаковка линейки готовых салатов',
