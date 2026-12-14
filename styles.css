@@ -155,7 +155,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   padding-bottom: 35px;
 }
 .copyright { font-size: 14px; line-height: 1.06; }
-.footer-mail { font-size: 14px; font-weight: 500; line-height: 1.06; }
+.footer-mail { font-size: 14px; font-weight: 400; line-height: 1.06; }
 
 /* ---------- About / Contacts page (Figma frame 58:75) ---------- */
 
