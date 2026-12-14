@@ -293,3 +293,16 @@ if (form) {
   }
   render();
 })();
+
+// Mobile menu: the burger opens and closes the header plate.
+const header = document.querySelector('.site-header');
+const menuToggle = document.querySelector('.menu-toggle');
+if (header && menuToggle) {
+  const setMenu = (open) => {
+    header.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+  };
+  menuToggle.addEventListener('click', () => setMenu(!header.classList.contains('is-open')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', (e) => { if (!header.contains(e.target)) setMenu(false); });
+}

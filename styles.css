@@ -287,6 +287,28 @@ ul { list-style: none; margin: 0; padding: 0; }
 .social-indigo { background: #eaf1ff; }
 .social-rose { background: #ffeaea; }
 
+/* Burger: three rounded lines (14.7 / 10.2 / 14.7 × 2.3, 5.1 apart). Open: turned 90° into three vertical lines. */
+.menu-toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.menu-icon { position: relative; display: block; width: 15px; height: 13px; transition: transform 250ms ease; }
+.menu-icon span { position: absolute; left: 0; width: 14.7px; height: 2.3px; border-radius: 2px; background: currentColor; }
+.menu-icon span:nth-child(1) { top: 0; }
+.menu-icon span:nth-child(2) { top: 5.1px; left: 2.25px; width: 10.2px; }
+.menu-icon span:nth-child(3) { top: 10.2px; }
+.is-open .menu-icon { transform: rotate(90deg); }
+.menu-extra { display: none; }
+@media (prefers-reduced-motion: reduce) { .menu-icon { transition: none; } }
+
 @media (max-width: 900px) {
   .site-header { grid-template-columns: 1fr; row-gap: var(--row-gap); }
   .bar-main { grid-column: auto; }
@@ -304,34 +326,42 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 @media (max-width: 600px) {
   :root { --gutter: 16px; --bar-pad: 20px; }
-  /* Mobile menu (Figma 115:583): two stacked bars.
-     Row 1: logo + En / Ru. Row 2: Branding / Packaging / Arts + About / Contacts. */
+  /* Mobile menu (Figma 115:583 closed, 147:122 open): one rounded plate fixed at the top.
+     Closed: Manifik® + burger. Open: the plate grows down over the page with the links. */
+  body { padding-top: 60px; }
   .site-header {
+    position: fixed;
+    top: 16px;
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    margin: 0;
     grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 0;
-    row-gap: 8px;
-    padding-top: 16px;
-    font-size: 14px;
-  }
-  .site-header .bar { display: contents; }
-  .site-header .logo,
-  .site-header .lang,
-  .site-header .disciplines,
-  .site-header .plain {
-    display: flex;
-    align-items: center;
-    min-height: 52px;
+    grid-template-areas: "logo toggle" "disc disc" "lang lang" "about about" "mail mail" "copy copy";
+    gap: 0 16px;
+    padding: 0 28px;
+    border-radius: 16px;
     background: rgba(248, 248, 248, 0.94);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    font-size: 22px;
+    line-height: 1.12;
   }
-  .site-header .lang { font-size: 15px; }
-  .site-header .logo { grid-area: 1 / 1; padding-left: var(--bar-pad); border-radius: var(--radius) 0 0 var(--radius); }
-  .site-header .lang { grid-area: 1 / 2; padding: 0 var(--bar-pad) 0 12px; gap: 20px; border-radius: 0 var(--radius) var(--radius) 0; }
-  .site-header .disciplines { grid-area: 2 / 1; margin: 0; padding-left: var(--bar-pad); border-radius: var(--radius) 0 0 var(--radius); }
-  .site-header .plain { grid-area: 2 / 2; padding: 0 var(--bar-pad) 0 12px; border-radius: 0 var(--radius) var(--radius) 0; text-align: right; }
-  .site-header .disciplines { display: block; padding-block: 16px; }
-  .site-header .disciplines, .site-header .plain { white-space: normal; line-height: 1.2; }
+  .site-header .bar,
+  .site-header .menu-extra { display: contents; }
+  .site-header .logo { grid-area: logo; align-self: center; font-size: 18px; line-height: 44px; }
+  .site-header .menu-toggle { display: grid; grid-area: toggle; }
+  .site-header .disciplines,
+  .site-header .lang,
+  .site-header .plain,
+  .site-header .menu-mail,
+  .site-header .menu-copy { display: none; }
+  .site-header.is-open { padding-bottom: 20px; background: rgba(248, 248, 248, 0.98); }
+  .site-header.is-open .disciplines { display: block; grid-area: disc; margin: 3px 0 0; font-size: 12px; line-height: 1.12; white-space: normal; }
+  .site-header.is-open .lang { display: flex; grid-area: lang; gap: 35px; margin-top: 50px; }
+  .site-header.is-open .plain { display: block; grid-area: about; margin-top: 20px; }
+  .site-header.is-open .menu-mail { display: block; grid-area: mail; margin-top: 20px; line-height: 1.06; }
+  .site-header.is-open .menu-copy { display: block; grid-area: copy; margin-top: 118px; font-size: 12px; line-height: 1.06; }
   .work-grid { grid-template-columns: 1fr; margin-top: 24px; }
   .site-footer { margin-top: 48px; padding-bottom: 16px; }
   .bar-footer { flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px var(--bar-pad); }
